@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Color Variables */
+:root {
+  --color-abismo: #081C30;
+  --color-abismo-light: #0d2740;
+  --color-abismo-dark: #04101d;
+  --color-naranja: #FF6600;
+  --color-oro: #FFB300;
+  --color-titanio: #94A3B8;
+  --color-blanco: #FFFFFF;
+  --gradient-horizonte: linear-gradient(135deg, var(--color-naranja) 0%, var(--color-oro) 100%);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-abismo);
+  color: var(--color-blanco);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-abismo);
+  background-image: 
+    radial-gradient(circle at 50% -20%, rgba(255, 102, 0, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at 100% 50%, rgba(255, 179, 0, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 0% 80%, rgba(255, 102, 0, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-abismo-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-horizonte);
+}
+
+/* Custom Gradients & Animations */
+.bg-gradient-horizonte {
+  background: var(--gradient-horizonte);
+}
+
+.text-gradient {
+  background: var(--gradient-horizonte);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glow Borders for Services Cards */
+.glow-card {
+  position: relative;
+  background: rgba(13, 39, 64, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(255, 179, 0, 0.15), transparent 45%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card:hover {
+  border-color: rgba(255, 179, 0, 0.4);
+  box-shadow: 0 0 30px rgba(255, 179, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Horizon Curve Grid Pattern (Background of Hero) */
+.horizon-grid {
+  position: relative;
+  overflow: hidden;
+}
+
+.horizon-grid::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 300px;
+  background: radial-gradient(ellipse at bottom, rgba(255, 102, 0, 0.15) 0%, rgba(255, 179, 0, 0.05) 50%, transparent 100%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Grid overlay */
+.grid-overlay {
+  background-image: 
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(8, 28, 48, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.glass-nav {
+  background: rgba(8, 28, 48, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+/* Shimmer animation for secondary objects */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Button Glow Effect */
+.btn-glow {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 25px rgba(255, 102, 0, 0.6);
+  transform: scale(1.02);
+}
+
+/* Custom icon animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.pulse-glow {
+  animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Canvas background full container */
+#hero-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}

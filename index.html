@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vynetsys — Tecnología de alta latitud | Ingeniería de Software & Diseño Digital</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Firma boutique de ingeniería de software y diseño digital unificado en la Región de Cuyo. Diseñamos sistemas a medida robustos y visualmente coherentes de alto rendimiento.">
+  <meta name="keywords" content="Vynetsys, ingenieria de software, diseño de software, cuyo, argentina, desarrollo a medida, plataformas corporativas, UI/UX, premium web, andes">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='50,10 90,30 90,70 50,90 10,70 10,30' stroke='%23FF6600' stroke-width='6' fill='none'/><circle cx='50' cy='50' r='12' fill='%23FFB300'/></svg>">
+  
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abismo: {
+              DEFAULT: '#081C30',
+              light: '#0d2740',
+              dark: '#04101d',
+            },
+            naranja: '#FF6600',
+            oro: '#FFB300',
+            titanio: '#94A3B8',
+            blanco: '#FFFFFF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="inicio" class="selection:bg-naranja selection:text-white">
+
+  <!-- PASO 1: NAVBAR (Fixed top) -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-6 bg-transparent">
+    <!-- Scroll Progress Line -->
+    <div id="scroll-progress" class="absolute bottom-0 left-0 h-[2px] bg-oro transition-all duration-75 ease-out" style="width: 0%;"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      
+      <!-- Logotipo de Vynetsys: El Nodo del Sol Naciente -->
+      <a href="#inicio" class="flex items-center space-x-3 group focus:outline-none" id="logo-link">
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <!-- Hexagonal outline -->
+          <svg class="absolute w-full h-full text-titanio group-hover:text-oro transition-colors duration-300" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+            <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" />
+            <!-- Inner network lines representing Cuyo region nodes and mountains -->
+            <path d="M50,5 L50,95 M10,28 L90,72 M10,72 L90,28" stroke-width="1.5" stroke-dasharray="2 3" opacity="0.6"/>
+            <!-- Horizon curve bottom -->
+            <path d="M20,62 Q50,75 80,62" stroke="#FF6600" stroke-width="3" fill="none"/>
+            <!-- Rising Sun center node -->
+            <circle cx="50" cy="50" r="10" fill="#FFB300" class="pulse-glow"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold font-heading tracking-wider text-blanco group-hover:text-naranja transition-colors duration-300 uppercase">Vynetsys</span>
+          <span class="text-[9px] text-titanio tracking-widest -mt-1">ALTA LATITUD</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center space-x-8" aria-label="Menú principal de navegación">
+        <a href="#inicio" id="nav-inicio" class="text-sm font-medium text-titanio hover:text-oro transition-colors duration-200">Inicio</a>
+        <a href="#nosotros" id="nav-nosotros" class="text-sm font-medium text-titanio hover:text-oro transition-colors duration-200">Nosotros</a>
+        <a href="#servicios" id="nav-servicios" class="text-sm font-medium text-titanio hover:text-oro transition-colors duration-200">Servicios</a>
+        <a href="#proyectos" id="nav-proyectos" class="text-sm font-medium text-titanio hover:text-oro transition-colors duration-200">Proyectos</a>
+        <a href="#contacto" id="nav-contacto" class="text-sm font-medium text-titanio hover:text-oro transition-colors duration-200">Contacto</a>
+        
+        <!-- Navbar Small CTA -->
+        <a href="#contacto" id="nav-cta" class="px-5 py-2 text-xs font-semibold uppercase tracking-wider text-blanco bg-gradient-horizonte rounded-full btn-glow border border-transparent shadow-[0_0_15px_rgba(255,102,0,0.3)]">
+          Cotizar
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-titanio hover:text-blanco focus:outline-none transition-transform duration-300" aria-label="Abrir menú de navegación">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-abismo border-b border-titanio/10 py-6 px-8 flex flex-col space-y-4 shadow-xl">
+      <a href="#inicio" class="text-base text-titanio hover:text-oro transition-colors duration-200">Inicio</a>
+      <a href="#nosotros" class="text-base text-titanio hover:text-oro transition-colors duration-200">Nosotros</a>
+      <a href="#servicios" class="text-base text-titanio hover:text-oro transition-colors duration-200">Servicios</a>
+      <a href="#proyectos" class="text-base text-titanio hover:text-oro transition-colors duration-200">Proyectos</a>
+      <a href="#contacto" class="text-base text-titanio hover:text-oro transition-colors duration-200 font-semibold text-naranja">Contacto</a>
+    </div>
+  </header>
+
+  <!-- PASO 2: HERO SECTION -->
+  <section id="hero-section" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 horizon-grid grid-overlay">
+    <!-- Interactive Background Nodes Canvas -->
+    <canvas id="hero-canvas"></canvas>
+    
+    <div class="relative max-w-5xl mx-auto px-6 md:px-12 text-center z-10 flex flex-col items-center">
+      
+      <!-- Label tag with icon -->
+      <div class="inline-flex items-center space-x-2 bg-abismo-light/50 border border-oro/20 px-4 py-1.5 rounded-full mb-8 backdrop-blur-md animate-shimmer">
+        <span class="w-2 h-2 rounded-full bg-oro animate-pulse"></span>
+        <span class="text-xs uppercase tracking-widest font-heading font-semibold text-oro">Boutique de Ingeniería y Diseño</span>
+      </div>
+
+      <!-- Main Title (H1) -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-blanco tracking-tight leading-tight max-w-4xl mb-6">
+        Sistemas a medida para empresas que el software genérico <span class="text-gradient">ya no puede sostener.</span>
+      </h1>
+
+      <!-- Subtitle (H2) -->
+      <p class="text-base sm:text-lg md:text-xl text-titanio font-light max-w-3xl leading-relaxed mb-10">
+        En Vynetsys fusionamos ingeniería de software robusta y diseño estratégico para crear plataformas corporativas de alto rendimiento. Tecnología de alta latitud para negocios sin fronteras.
+      </p>
+
+      <!-- Action Button (CTA) and Micro-copy -->
+      <div class="flex flex-col items-center space-y-3">
+        <a href="#contacto" id="hero-cta" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-blanco bg-gradient-horizonte rounded-full btn-glow shadow-[0_0_20px_rgba(255,102,0,0.4)] focus:outline-none relative group overflow-hidden">
+          <span class="relative z-10">Agendar diagnóstico estratégico</span>
+          <span class="absolute inset-0 w-full h-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+        </a>
+        <span class="text-xs text-titanio font-medium tracking-wide">
+          Respuesta en menos de 24 horas.
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#nosotros" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-titanio hover:text-oro transition-colors duration-300 flex flex-col items-center space-y-1 z-10" aria-label="Ir a sección Nosotros">
+      <span class="text-[10px] uppercase tracking-widest font-medium">Esencia</span>
+      <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </a>
+  </section>
+
+  <!-- PASO 3: SECCIÓN "NUESTRA ESENCIA" -->
+  <section id="nosotros" class="py-24 relative overflow-hidden bg-abismo-dark/30">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+        
+        <!-- Header info (Cuyo & Andes context) -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center space-x-4 mb-4">
+            <span class="h-[2px] w-12 bg-oro"></span>
+            <span class="text-xs uppercase tracking-widest font-heading font-bold text-oro">Nuestras Raíces</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-blanco tracking-tight leading-tight">
+            Nuestra Esencia
+          </h2>
+        </div>
+
+        <!-- Corporate Introduction -->
+        <div class="lg:col-span-7">
+          <p class="text-base sm:text-lg text-titanio leading-relaxed font-light">
+            Somos <strong class="text-blanco font-semibold">Vynetsys</strong>. Nacimos donde la tierra toca el cielo, en la región de Cuyo, con la convicción de que la tecnología no tiene fronteras. Al igual que el sol que asoma sobre los Andes e ilumina el valle, nuestra pasión es arrojar luz sobre problemas complejos mediante soluciones de software claras, robustas y eficientes. Fusionamos la solidez de nuestras raíces con la agilidad de la nube para crear herramientas informáticas que impulsan el crecimiento real.
+          </p>
+        </div>
+      </div>
+
+      <!-- Values Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Value 1 -->
+        <div class="p-8 rounded-2xl bg-abismo-light/20 border border-titanio/10 hover:border-oro/30 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-naranja/10 flex items-center justify-center mb-6 group-hover:bg-naranja/20 transition-colors duration-300">
+            <!-- Mountain / Solidity SVG -->
+            <svg class="w-6 h-6 text-naranja" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 21l8-16 8 16M11 5l8 16"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-blanco mb-3 font-heading">Solidez Arquitectónica</h3>
+          <p class="text-sm text-titanio leading-relaxed">
+            Como la montaña, construimos software robusto, seguro y escalable. No hacemos parches; creamos estructuras que perduran.
+          </p>
+        </div>
+
+        <!-- Value 2 -->
+        <div class="p-8 rounded-2xl bg-abismo-light/20 border border-titanio/10 hover:border-oro/30 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-oro/10 flex items-center justify-center mb-6 group-hover:bg-oro/20 transition-colors duration-300">
+            <!-- Sun / Clarity SVG -->
+            <svg class="w-6 h-6 text-oro" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-blanco mb-3 font-heading">Claridad</h3>
+          <p class="text-sm text-titanio leading-relaxed">
+            Trabajamos con procesos claros y transparentes. Sin cajas negras. Comunicación directa y honesta en cada etapa.
+          </p>
+        </div>
+
+        <!-- Value 3 -->
+        <div class="p-8 rounded-2xl bg-abismo-light/20 border border-titanio/10 hover:border-oro/30 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-naranja/10 flex items-center justify-center mb-6 group-hover:bg-naranja/20 transition-colors duration-300">
+            <!-- Interconnected Nodes / Connection SVG -->
+            <svg class="w-6 h-6 text-naranja" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-blanco mb-3 font-heading">Conexión Humana</h3>
+          <p class="text-sm text-titanio leading-relaxed">
+            Detrás de cada línea de código hay personas. Valoramos la cercanía y potenciamos el talento a través de la tecnología.
+          </p>
+        </div>
+
+        <!-- Value 4 -->
+        <div class="p-8 rounded-2xl bg-abismo-light/20 border border-titanio/10 hover:border-oro/30 transition-all duration-300 group">
+          <div class="w-12 h-12 rounded-xl bg-oro/10 flex items-center justify-center mb-6 group-hover:bg-oro/20 transition-colors duration-300">
+            <!-- Root / Adaptability SVG -->
+            <svg class="w-6 h-6 text-oro" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-blanco mb-3 font-heading">Innovación de Raíz</h3>
+          <p class="text-sm text-titanio leading-relaxed">
+            Crecemos y nos adaptamos constantemente, manteniendo los pies en la tierra y la mirada en la vanguardia tecnológica global.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PASO 4: SECCIÓN "SERVICIOS DE LA EMPRESA" -->
+  <section id="servicios" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Title -->
+      <div class="text-center mb-16">
+        <div class="flex items-center justify-center space-x-4 mb-4">
+          <span class="h-[2px] w-6 bg-naranja"></span>
+          <span class="text-xs uppercase tracking-widest font-heading font-bold text-naranja">Pilares Técnicos</span>
+          <span class="h-[2px] w-6 bg-naranja"></span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-blanco tracking-tight">
+          Servicios de la Empresa
+        </h2>
+        <p class="text-sm text-titanio mt-4 max-w-xl mx-auto">
+          Infraestructura sólida y coherencia de marca visual unificada a través de soluciones de desarrollo digital avanzadas.
+        </p>
+      </div>
+
+      <!-- Service Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Tarjeta A: Sitios Corporativos -->
+        <article class="glow-card p-8 md:p-10 rounded-3xl flex flex-col justify-between" id="card-sitios">
+          <div>
+            <!-- Badge -->
+            <div class="inline-block text-[10px] font-bold text-oro uppercase tracking-widest border border-oro/20 bg-oro/5 px-3 py-1 rounded-full mb-6">
+              Desarrollo Frontend & UI/UX
+            </div>
+            
+            <h3 class="text-xl sm:text-2xl font-bold text-blanco mb-4 font-heading leading-tight">
+              Ingeniería Web y Desarrollo:<br>Sitios Corporativos
+            </h3>
+            
+            <p class="text-sm text-titanio leading-relaxed mb-8">
+              Programación de páginas web de alto rendimiento donde la identidad visual cobra vida, con un enfoque absoluto en la Experiencia de Usuario (UI/UX).
+            </p>
+
+            <!-- Technical bullets -->
+            <ul class="space-y-4 mb-8" aria-label="Alcance Técnico de Sitios Corporativos">
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Diseño UI/UX Interactivo (Maquetación y prototipado)</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Desarrollo Frontend Responsivo (Código adaptado)</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Integración de Gestor de Contenidos (CMS)</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Optimización Técnica y Performance (SEO y velocidad)</span>
+              </li>
+            </ul>
+          </div>
+          
+          <a href="#contacto" class="mt-4 inline-flex items-center text-sm font-semibold text-oro hover:text-naranja transition-colors group">
+            Consultar por este pilar 
+            <svg class="w-4 h-4 ml-2 group-hover:translate-x-1.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </article>
+
+        <!-- Tarjeta B: Sistemas y Herramientas a Medida -->
+        <article class="glow-card p-8 md:p-10 rounded-3xl flex flex-col justify-between" id="card-sistemas">
+          <div>
+            <!-- Badge -->
+            <div class="inline-block text-[10px] font-bold text-naranja uppercase tracking-widest border border-naranja/20 bg-naranja/5 px-3 py-1 rounded-full mb-6">
+              Ingeniería de Software
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-blanco mb-4 font-heading leading-tight">
+              Ingeniería Web y Desarrollo:<br>Sistemas y Herramientas
+            </h3>
+
+            <p class="text-sm text-titanio leading-relaxed mb-8">
+              Desarrollo de software, integraciones y soluciones tecnológicas complejas que mantienen la misma coherencia visual e interactiva que el resto de la marca.
+            </p>
+
+            <!-- Technical bullets -->
+            <ul class="space-y-4 mb-8" aria-label="Alcance Técnico de Sistemas a Medida">
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Desarrollo de Apps Web y Plataformas complejas</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Diseño de Bases de Datos y Backend escalable</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Integración de Sistemas y APIs (Pagos, CRM, etc.)</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Paneles de Control (Dashboards) personalizados</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#contacto" class="mt-4 inline-flex items-center text-sm font-semibold text-oro hover:text-naranja transition-colors group">
+            Consultar por este pilar
+            <svg class="w-4 h-4 ml-2 group-hover:translate-x-1.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </article>
+
+        <!-- Tarjeta C: Mantenimiento y Dirección de Arte -->
+        <article class="glow-card p-8 md:p-10 rounded-3xl flex flex-col justify-between" id="card-soporte">
+          <div>
+            <!-- Badge -->
+            <div class="inline-block text-[10px] font-bold text-titanio uppercase tracking-widest border border-titanio/20 bg-titanio/5 px-3 py-1 rounded-full mb-6">
+              Soporte Continuo & Identidad
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-bold text-blanco mb-4 font-heading leading-tight">
+              Servicio Continuo:<br>Mantenimiento y Dirección
+            </h3>
+
+            <p class="text-sm text-titanio leading-relaxed mb-8">
+              El soporte técnico permanente y el diseño coordinado para que la marca se proyecte idéntica tanto en sus plataformas de software como en sus canales sociales.
+            </p>
+
+            <!-- Technical bullets -->
+            <ul class="space-y-4 mb-8" aria-label="Alcance Técnico de Servicio Continuo">
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Diseño Homogéneo para Redes Sociales</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Mantenimiento Preventivo Web y Seguridad</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Monitoreo de Infraestructura y Backups semanales</span>
+              </li>
+              <li class="flex items-start">
+                <span class="flex-shrink-0 w-5 h-5 rounded-full bg-oro/10 flex items-center justify-center text-oro mr-3 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </span>
+                <span class="text-sm text-blanco/95 font-medium">Soporte Técnico directo ante contingencias</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="#contacto" class="mt-4 inline-flex items-center text-sm font-semibold text-oro hover:text-naranja transition-colors group">
+            Consultar por este pilar
+            <svg class="w-4 h-4 ml-2 group-hover:translate-x-1.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECCIÓN PROYECTOS (PORTAFOLIO) -->
+  <section id="proyectos" class="py-24 relative overflow-hidden bg-abismo-dark/10 border-t border-titanio/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16">
+        <div>
+          <div class="flex items-center space-x-4 mb-4">
+            <span class="h-[2px] w-6 bg-oro"></span>
+            <span class="text-xs uppercase tracking-widest font-heading font-bold text-oro">Nuestros Desarrollos</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-blanco tracking-tight leading-tight">
+            Proyectos en Producción
+          </h2>
+          <p class="text-sm text-titanio mt-3 max-w-xl">
+            Soluciones de software personalizadas que resuelven problemas operativos complejos mediante ingeniería robusta y diseño unificado.
+          </p>
+        </div>
+        <!-- Short badge -->
+        <div class="mt-4 md:mt-0 text-xs font-semibold text-titanio bg-abismo-light/40 border border-titanio/15 px-4 py-2 rounded-full">
+          3 Proyectos Clave • Cuyo, Argentina
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Proyecto 1: Andes ERP -->
+        <div class="glow-card rounded-3xl overflow-hidden group flex flex-col h-full">
+          <!-- Image Container -->
+          <div class="relative overflow-hidden aspect-video border-b border-titanio/10 bg-abismo-dark">
+            <img src="assets/project-erp.png" alt="Pantalla de Andes ERP de Vynetsys" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-abismo-dark via-transparent to-transparent opacity-80"></div>
+          </div>
+          <!-- Card Info -->
+          <div class="p-8 flex flex-col justify-between flex-grow">
+            <div>
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-[10px] font-semibold text-naranja bg-naranja/10 px-2.5 py-0.5 rounded-full">ERP Industrial</span>
+                <span class="text-[10px] font-semibold text-titanio bg-abismo-light/60 px-2.5 py-0.5 rounded-full border border-titanio/10">React</span>
+                <span class="text-[10px] font-semibold text-titanio bg-abismo-light/60 px-2.5 py-0.5 rounded-full border border-titanio/10">PostgreSQL</span>
+              </div>
+              <h3 class="text-xl font-bold text-blanco font-heading mb-3 group-hover:text-oro transition-colors">
+                Andes ERP
+              </h3>
+              <p class="text-xs text-titanio leading-relaxed mb-6 font-light">
+                Plataforma integral de gestión de recursos y trazabilidad para operaciones industriales complejas, con módulos de analítica y paneles en tiempo real.
+              </p>
+            </div>
+            
+            <a href="#contacto" class="inline-flex items-center text-xs font-semibold text-oro hover:text-naranja transition-colors group/link mt-auto">
+              Ver caso de estudio
+              <svg class="w-3.5 h-3.5 ml-1.5 group-hover/link:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Proyecto 2: UNA+UNO Website -->
+        <div class="glow-card rounded-3xl overflow-hidden group flex flex-col h-full">
+          <!-- Image Carousel Container -->
+          <div class="relative overflow-hidden aspect-video border-b border-titanio/10 bg-abismo-dark group/carousel" id="carousel-unamasuno">
+            <!-- Carousel Track -->
+            <div class="carousel-track flex transition-transform duration-500 w-full h-full">
+              <img src="assets/cap3umu.png" alt="UNA+UNO Sitio Web - Colección Invierno" class="w-full h-full object-cover flex-shrink-0" loading="lazy">
+              <img src="assets/cap1umu.png" alt="UNA+UNO Sitio Web - Más Vendidos" class="w-full h-full object-cover flex-shrink-0" loading="lazy">
+              <img src="assets/cap2umu.png" alt="UNA+UNO Sitio Web - Catálogo de Ropa" class="w-full h-full object-cover flex-shrink-0" loading="lazy">
+            </div>
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-abismo-dark via-transparent to-transparent opacity-80 pointer-events-none"></div>
+            
+            <!-- Controls -->
+            <button type="button" class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-abismo/80 text-titanio hover:text-blanco border border-titanio/20 flex items-center justify-center transition-colors opacity-0 group-hover/carousel:opacity-100 focus:outline-none z-10" aria-label="Imagen anterior">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <button type="button" class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-abismo/80 text-titanio hover:text-blanco border border-titanio/20 flex items-center justify-center transition-colors opacity-0 group-hover/carousel:opacity-100 focus:outline-none z-10" aria-label="Siguiente imagen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <!-- Dots -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-1.5 z-10">
+              <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-oro transition-all duration-300 cursor-pointer" data-slide="0"></span>
+              <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-titanio/40 transition-all duration-300 cursor-pointer" data-slide="1"></span>
+              <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-titanio/40 transition-all duration-300 cursor-pointer" data-slide="2"></span>
+            </div>
+          </div>
+          <!-- Card Info -->
+          <div class="p-8 flex flex-col justify-between flex-grow">
+            <div>
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-[10px] font-semibold text-oro bg-oro/10 px-2.5 py-0.5 rounded-full">E-Commerce Premium</span>
+                <span class="text-[10px] font-semibold text-titanio bg-abismo-light/60 px-2.5 py-0.5 rounded-full border border-titanio/10">Shopify</span>
+                <span class="text-[10px] font-semibold text-titanio bg-abismo-light/60 px-2.5 py-0.5 rounded-full border border-titanio/10">UI/UX</span>
+              </div>
+              <h3 class="text-xl font-bold text-blanco font-heading mb-3 group-hover:text-oro transition-colors">
+                UNA+UNO
+              </h3>
+              <p class="text-xs text-titanio leading-relaxed mb-6 font-light">
+                Plataforma de comercio electrónico de moda de alta calidad. Cuenta con navegación interactiva móvil-first, grilla dinámica de catálogo y diseño minimalista adaptado al branding.
+              </p>
+            </div>
+            
+            <a href="#contacto" class="inline-flex items-center text-xs font-semibold text-oro hover:text-naranja transition-colors group/link mt-auto">
+              Ver caso de estudio
+              <svg class="w-3.5 h-3.5 ml-1.5 group-hover/link:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Proyecto 3: Barros Construcciones / MAXPANEL EPS -->
+        <div class="glow-card rounded-3xl overflow-hidden group flex flex-col h-full">
+          <!-- Image Carousel Container -->
+          <div class="relative overflow-hidden aspect-video border-b border-titanio/10 bg-abismo-dark group/carousel" id="carousel-maxpanel">
+            <!-- Carousel Track -->
+            <div class="carousel-track flex transition-transform duration-500 w-full h-full">
+              <img src="assets/cap1max.png" alt="Barros Construcciones / Maxpanel - E-commerce" class="w-full h-full object-cover flex-shrink-0" loading="lazy">
+              <img src="assets/cap2max.png" alt="Barros Construcciones / Maxpanel - Paneles EPS" class="w-full h-full object-cover flex-shrink-0" loading="lazy">
+              <img src="assets/cap3max.png" alt="Barros Construcciones / Maxpanel - Calculadora de Materiales" class="w-full h-full object-cover flex-shrink-0" loading="lazy">
+            </div>
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-abismo-dark via-transparent to-transparent opacity-80 pointer-events-none"></div>
+            
+            <!-- Controls -->
+            <button type="button" class="carousel-prev absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-abismo/80 text-titanio hover:text-blanco border border-titanio/20 flex items-center justify-center transition-colors opacity-0 group-hover/carousel:opacity-100 focus:outline-none z-10" aria-label="Imagen anterior">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            </button>
+            <button type="button" class="carousel-next absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-abismo/80 text-titanio hover:text-blanco border border-titanio/20 flex items-center justify-center transition-colors opacity-0 group-hover/carousel:opacity-100 focus:outline-none z-10" aria-label="Siguiente imagen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+
+            <!-- Dots -->
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex space-x-1.5 z-10">
+              <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-oro transition-all duration-300 cursor-pointer" data-slide="0"></span>
+              <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-titanio/40 transition-all duration-300 cursor-pointer" data-slide="1"></span>
+              <span class="carousel-dot w-1.5 h-1.5 rounded-full bg-titanio/40 transition-all duration-300 cursor-pointer" data-slide="2"></span>
+            </div>
+          </div>
+          <!-- Card Info -->
+          <div class="p-8 flex flex-col justify-between flex-grow">
+            <div>
+              <!-- Tech tags -->
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-[10px] font-semibold text-naranja bg-naranja/10 px-2.5 py-0.5 rounded-full">Web Tool & E-Commerce</span>
+                <span class="text-[10px] font-semibold text-titanio bg-abismo-light/60 px-2.5 py-0.5 rounded-full border border-titanio/10">Vanilla JS</span>
+                <span class="text-[10px] font-semibold text-titanio bg-abismo-light/60 px-2.5 py-0.5 rounded-full border border-titanio/10">CSS Grid</span>
+              </div>
+              <h3 class="text-xl font-bold text-blanco font-heading mb-3 group-hover:text-oro transition-colors">
+                Barros Construcciones / MAXPANEL EPS
+              </h3>
+              <p class="text-xs text-titanio leading-relaxed mb-6 font-light">
+                Plataforma web comercial y tienda para materiales de construcción térmica. Integra una calculadora matemática inteligente a medida para cotizar de forma automática el volumen exacto de paneles EPS y materiales necesarios según las dimensiones de la obra.
+              </p>
+            </div>
+            
+            <a href="#contacto" class="inline-flex items-center text-xs font-semibold text-oro hover:text-naranja transition-colors group/link mt-auto">
+              Ver caso de estudio
+              <svg class="w-3.5 h-3.5 ml-1.5 group-hover/link:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PASO 5: REQUISITOS FUNCIONALES DE CONTACTO E INTEGRACIÓN DE MENSAJERÍA -->
+  <section id="contacto" class="py-24 relative overflow-hidden bg-abismo-dark/20 border-t border-titanio/5">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left Side: Copy and Channels -->
+        <div class="lg:col-span-5 flex flex-col space-y-8">
+          <div>
+            <div class="flex items-center space-x-4 mb-4">
+              <span class="h-[2px] w-6 bg-oro"></span>
+              <span class="text-xs uppercase tracking-widest font-heading font-bold text-oro">Conversión y Consulta</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-blanco tracking-tight leading-tight">
+              ¿Listo para dar el salto tecnológico?
+            </h2>
+            <p class="text-sm text-titanio mt-4 leading-relaxed font-light">
+              Analicemos los cuellos de botella de tu software y desarrollemos la infraestructura robusta y la identidad digital que tu negocio demanda.
+            </p>
+          </div>
+
+          <!-- Telegram and direct channels -->
+          <div class="flex flex-col space-y-4">
+            <span class="text-xs uppercase tracking-wider text-titanio font-semibold">Canales Rápidos Directos:</span>
+            
+            <!-- WhatsApp Direct Integration Button -->
+            <a href="https://wa.me/5492644986766?text=Hola%20Vynetsys,%20me%20gustar%C3%ADa%20agendar%20un%20diagn%C3%B3stico%20estrat%C3%A9gico%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" id="btn-whatsapp-direct" class="inline-flex items-center space-x-3 bg-abismo-light/35 hover:bg-abismo-light/60 border border-titanio/20 hover:border-oro/30 px-6 py-3.5 rounded-2xl transition-all duration-300 group max-w-sm">
+              <div class="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366] group-hover:bg-[#25D366]/25 transition-colors duration-300">
+                <!-- WhatsApp SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.864.001-2.637-1.03-5.112-2.905-6.986C16.656 1.88 14.19 .85 11.558.85 6.123.85 1.7 5.267 1.698 10.706c-.001 1.722.453 3.407 1.314 4.887l-.991 3.621 3.714-.974L6.647 19.15zM17.486 14.14c-.324-.162-1.92-.949-2.216-1.056-.297-.109-.513-.162-.73.162-.216.324-.838 1.056-1.027 1.272-.19.216-.379.243-.703.08-1.55-.78-2.673-1.378-3.72-3.178-.277-.476.277-.442.793-1.472.08-.162.04-.303-.02-.465-.06-.162-.513-1.237-.703-1.697-.185-.446-.37-.386-.513-.393-.133-.006-.284-.007-.436-.007-.152 0-.399.057-.607.284-.208.227-.793.774-.793 1.89s.81 2.2 1.027 2.5c.216.297 1.59 2.512 3.86 3.49.54.233 1.01.385 1.356.495.54.172 1.03.148 1.417.09.431-.064 1.92-.784 2.19-1.503.27-.718.27-1.332.19-1.465-.08-.133-.298-.216-.622-.378z"/>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs text-titanio">Canal de Chat Directo</span>
+                <span class="text-sm font-bold text-blanco group-hover:text-[#25D366] transition-colors font-medium">Contacto a WhatsApp</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Contact Form (Premium Glassmorphism) -->
+        <div class="lg:col-span-7">
+          <form class="glass-panel p-8 md:p-10 rounded-3xl relative overflow-hidden flex flex-col space-y-6" id="contact-form">
+            <h3 class="text-xl font-bold text-blanco font-heading">
+              Agendar Diagnóstico Estratégico
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Name Input -->
+              <div class="flex flex-col space-y-2">
+                <label for="name" class="text-xs font-semibold text-titanio">Nombre y Apellido</label>
+                <input type="text" id="name" required class="bg-abismo-dark/60 border border-titanio/25 focus:border-oro rounded-xl px-4 py-3 text-sm text-blanco placeholder-titanio/40 focus:outline-none transition-colors" placeholder="Ej. Juan Pérez">
+              </div>
+              <!-- Email Input -->
+              <div class="flex flex-col space-y-2">
+                <label for="email" class="text-xs font-semibold text-titanio">Email Corporativo</label>
+                <input type="email" id="email" required class="bg-abismo-dark/60 border border-titanio/25 focus:border-oro rounded-xl px-4 py-3 text-sm text-blanco placeholder-titanio/40 focus:outline-none transition-colors" placeholder="Ej. juan@empresa.com">
+              </div>
+            </div>
+
+            <!-- Project Details Textarea -->
+            <div class="flex flex-col space-y-2">
+              <label for="project" class="text-xs font-semibold text-titanio">Detalla tu Software / Plataforma o Necesidad</label>
+              <textarea id="project" rows="4" required class="bg-abismo-dark/60 border border-titanio/25 focus:border-oro rounded-xl px-4 py-3 text-sm text-blanco placeholder-titanio/40 focus:outline-none transition-colors resize-none" placeholder="Cuéntanos brevemente sobre las limitaciones de tu software actual o la infraestructura que requieres diseñar."></textarea>
+            </div>
+
+            <!-- Submit Button (Gradients and Glow) -->
+            <button type="submit" id="form-submit" class="w-full py-4 bg-gradient-horizonte font-bold text-blanco rounded-xl shadow-[0_4px_15px_rgba(255,102,0,0.25)] hover:shadow-[0_4px_25px_rgba(255,102,0,0.5)] transition-all duration-300 btn-glow focus:outline-none relative group overflow-hidden">
+              <span class="relative z-10">Enviar Solicitud de Diagnóstico</span>
+              <span class="absolute inset-0 w-full h-full bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+            </button>
+
+            <!-- Small secure disclaimer -->
+            <span class="text-[10px] text-titanio text-center leading-relaxed">
+              * Tratamiento confidencial de datos. No compartimos tu información corporativa.
+            </span>
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PASO 6: FOOTER (PIE DE PÁGINA) -->
+  <footer class="bg-abismo-dark py-12 relative overflow-hidden border-t border-titanio/15">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+        
+        <!-- Left: Logo & Cierre -->
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 flex items-center justify-center">
+            <!-- Mini SVG Logo -->
+            <svg class="w-full h-full text-oro" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+              <polygon points="50,5 90,28 90,72 50,95 10,72 10,28" />
+              <path d="M20,62 Q50,75 80,62" stroke="#FF6600" stroke-width="3" fill="none"/>
+              <circle cx="50" cy="50" r="10" fill="#FFB300"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-sm font-bold font-heading text-blanco tracking-wide">VYNETSYS</span>
+            <span class="text-[8px] text-titanio tracking-widest -mt-1">TECNOLOGÍA DE ALTA LATITUD</span>
+          </div>
+        </div>
+
+        <!-- Center: Slogan & Year -->
+        <div class="text-center text-xs text-titanio/80 leading-relaxed font-light">
+          Vynetsys — Tecnología de alta latitud. © <span id="current-year">2026</span>. Diseñado con ingeniería de vanguardia.
+        </div>
+
+        <!-- Right: Anchor Links -->
+        <div class="flex items-center space-x-6 text-xs text-titanio">
+          <a href="#inicio" class="hover:text-oro transition-colors">Inicio</a>
+          <a href="#nosotros" class="hover:text-oro transition-colors">Nosotros</a>
+          <a href="#servicios" class="hover:text-oro transition-colors">Servicios</a>
+          <a href="#proyectos" class="hover:text-oro transition-colors">Proyectos</a>
+          <a href="#contacto" class="hover:text-oro transition-colors">Contacto</a>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- PASO 5: BOTÓN FLOTANTE DE WHATSAPP (Soporte en vivo) -->
+  <a href="https://wa.me/5492644986766?text=Hola%20Vynetsys,%20me%20gustar%C3%ADa%20agendar%20un%20diagn%C3%B3stico%20estrat%C3%A9gico%20de%20software." target="_blank" rel="noopener noreferrer" id="whatsapp-float" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-horizonte rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(255,102,0,0.5)] hover:shadow-[0_0_30px_rgba(255,179,0,0.75)] hover:scale-110 transition-all duration-300 focus:outline-none group pulse-glow" aria-label="Contacto vía WhatsApp">
+    <!-- Pulse ring effect around WhatsApp button -->
+    <span class="absolute inset-0 rounded-full bg-oro/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-ping"></span>
+    <!-- WhatsApp Custom SVG icon -->
+    <svg class="w-7 h-7 text-blanco relative z-10" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.262 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.717-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.864.001-2.637-1.03-5.112-2.905-6.986C16.656 1.88 14.19 .85 11.558.85 6.123.85 1.7 5.267 1.698 10.706c-.001 1.722.453 3.407 1.314 4.887l-.991 3.621 3.714-.974L6.647 19.15zM17.486 14.14c-.324-.162-1.92-.949-2.216-1.056-.297-.109-.513-.162-.73.162-.216.324-.838 1.056-1.027 1.272-.19.216-.379.243-.703.08-1.55-.78-2.673-1.378-3.72-3.178-.277-.476.277-.442.793-1.472.08-.162.04-.303-.02-.465-.06-.162-.513-1.237-.703-1.697-.185-.446-.37-.386-.513-.393-.133-.006-.284-.007-.436-.007-.152 0-.399.057-.607.284-.208.227-.793.774-.793 1.89s.81 2.2 1.027 2.5c.216.297 1.59 2.512 3.86 3.49.54.233 1.01.385 1.356.495.54.172 1.03.148 1.417.09.431-.064 1.92-.784 2.19-1.503.27-.718.27-1.332.19-1.465-.08-.133-.298-.216-.622-.378z"/>
+    </svg>
+  </a>
+
+  <!-- Link script file -->
+  <script src="app.js"></script>
+  <script>
+    // Dynamically adjust the year in footer if needed, falls back to 2026
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
